@@ -11,12 +11,14 @@
 # (~/.local/share/opencode-pod/home: opencode's sessions, plugin storage such as magic-context,
 # pip --user, caches), never the real one, plus read-only: opencode's install and config
 # (without service.json) and ~/.gitconfig. Host sessions, auth.json and keys never enter.
-# No capabilities, no new privileges, own network namespace: the internet and LAN (the m5 pair)
+# No capabilities, no new privileges, own network namespace: the internet and the LAN
 # are reachable, the host's loopback is not, except port 8000 (the local model provider).
 #   OPENCODE_POD_PORTS="8000,8001"   host loopback ports to forward (default 8000)
 #   OPENCODE_POD_NET=none            no network at all (only useful with --shell: opencode
 #                                    itself needs the network to reach its model)
 #   OPENCODE_POD_IMAGE=...           image (default localhost/opencode-sandbox:1)
+#   OPENCODE_POD_NODE=dir            where opencode is installed: dir/@opencode/cli/bin/opencode.exe
+#                                    (default ~/.local/lib64/node_modules)
 #   opencode-pod --shell [-c CMD]    a bash in the same sandbox, to look around
 # For harnesses: OPENCODE_POD_STATE=dir (a fresh sandbox home per run), OPENCODE_POD_MOUNT_AS=path
 # (the workspace appears at this path instead of its host path), OPENCODE_POD_NAME=name (container
@@ -30,7 +32,7 @@ set -euo pipefail
 IMAGE="${OPENCODE_POD_IMAGE:-localhost/opencode-sandbox:1}"
 [ "${1:-}" = "opencode" ] && shift
 H="$HOME"
-OC_NODE="$H/.local/lib64/node_modules"
+OC_NODE="${OPENCODE_POD_NODE:-$H/.local/lib64/node_modules}"
 OC_BIN="$OC_NODE/@opencode/cli/bin/opencode.exe"
 STATE="${OPENCODE_POD_STATE:-$H/.local/share/opencode-pod}"
 
